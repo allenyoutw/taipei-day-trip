@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D6A5B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF8' font-family='serif' font-size='34' font-weight='700'%3E%E5%8C%97%3C/text%3E%3C/svg%3E" />
+  <title>Taipei Weekend Hangout — Allen &amp; Josh</title>
+  <meta name="description" content="Personal bilingual Taipei weekend hangout planner from Allen to Josh, featuring meetup time options, NTU &amp; Gongguan eats and walks, Ximending spots, 12 iconic Taiwanese snacks, National Palace Museum, and rainy-day backups." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Replay Mode Banner (Auto-shown when Allen opens Josh's shared ?r= link) -->
+  <div id="replay-banner" class="replay-banner" role="region" aria-label="Josh Reply View">
+    <div class="replay-banner-inner">
+      <div>
+        <h2 id="replay-title">
+          Viewing Josh's Taipei Hangout Picks
+          <span class="zh">正在檢視 Josh 傳來的台北週末選項</span>
+        </h2>
+        <div id="replay-subtitle" class="zh" style="margin-top:4px;"></div>
+      </div>
+      <div class="replay-banner-actions">
+        <button type="button" id="open-host-modal-btn" class="btn btn-light">
+          <span>📋 Open Clean Summary<span class="zh">開啟整理好的清單</span></span>
+        </button>
+        <button type="button" id="dismiss-replay-btn" class="btn btn-light">
+          <span>✏️ Edit Picks<span class="zh">繼續調整勾選</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="brand-mark" aria-hidden="true">北</div>
+        <div class="brand-text">
+          <strong>Allen &amp; Josh in Taipei</strong>
+          <span class="zh">Allen ＆ Josh 的台北週末小聚</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a class="nav-link" href="#when-section">
+          When
+          <span class="zh">先約時間</span>
+        </a>
+        <a class="nav-link" href="#ximen-section">
+          Ximen
+          <span class="zh">西門周邊</span>
+        </a>
+        <a class="nav-link" href="#ntu-section">
+          NTU &amp; Gongguan
+          <span class="zh">台大吃逛</span>
+        </a>
+        <a class="nav-link" href="#snacks-section">
+          12 Snacks
+          <span class="zh">12 小吃</span>
+        </a>
+        <a class="nav-link" href="#guided-section">
+          Hangout Plan
+          <span class="zh">一起逛逛</span>
+        </a>
+        <a class="nav-link" href="#reply-section">
+          Reply Allen
+          <span class="zh">傳給 Allen</span>
+        </a>
+      </nav>
+
+      <button type="button" id="zh-toggle-btn" class="zh-toggle-btn" aria-pressed="false" title="Adjust Traditional Chinese subtitle contrast">
+        <span>中</span>
+        <span id="zh-toggle-label">Chinese: Clear</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-eyebrow">
+          <span>Taipei Weekend Catch-Up · From Allen to Josh</span>
+          <span class="zh-inline">Allen 寫給老友 Josh 的台北週末清單</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1>
+              Welcome back to Taipei, Josh! Let's plan our weekend catch-up.
+              <span class="zh">歡迎回台北，Josh！來挑挑看這週末想一起去哪吃喝晃晃。</span>
+            </h1>
+
+            <div class="hero-intro">
+              <p class="bi-sent">
+                <span class="en">Hey Josh—so stoked you're back in Taipei! Since you're staying right by MRT Ximen Station, I threw together a quick photo menu of spots we can hit—including a bunch of classic eats and walks around your old stomping grounds near NTU.</span>
+                <span class="zh">嘿 Josh——超開心你回台北！知道你這次住捷運西門站附近，我順手整理了一份圖文清單，除了西門周邊和台灣必吃小吃，還特別把你年輕時住過的台大公館一帶也放進來，看你想去哪裡懷舊覓食！</span>
+              </p>
+              <p class="bi-sent">
+                <span class="en">First, pick which time slot right below works best for you to meet up with me. Then just check whatever looks delicious or fun (star any absolute must-dos) and send it back to me at the bottom—I'll handle the reservations and routes!</span>
+                <span class="zh">先在正下方選一個這週末你有空跟 Allen 碰面的時間，下面看到想吃想逛的隨興勾起來（特別想去的可以按星號），最後在底下傳給我就可以了，訂位跟順路都交給我！</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Hangout Snapshot Card -->
+          <aside class="hero-pills" aria-label="Taipei Catch-Up Snapshot">
+            <div class="snapshot-row">
+              <div class="snapshot-icon" aria-hidden="true">🗓️</div>
+              <div>
+                <div class="snapshot-label">When We're Meeting · 相約時段</div>
+                <div id="snapshot-meeting-time" class="snapshot-val">
+                  Pick a time slot right below!
+                  <span class="zh">先在下方挑一個你方便和 Allen 碰面的時間！</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="snapshot-row">
+              <div class="snapshot-icon" aria-hidden="true">🏨</div>
+              <div>
+                <div class="snapshot-label">Your Hotel Area · 你的住宿地點</div>
+                <div class="snapshot-val">
+                  MRT Ximen Station (Blue &amp; Green Lines — 5 direct stops to NTU Gongguan!)
+                  <span class="zh">捷運西門站周邊（藍線＆綠線交會——搭綠線直達台大公館只要 5 站！）</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="snapshot-row">
+              <div class="snapshot-icon" aria-hidden="true">🎓</div>
+              <div>
+                <div class="snapshot-label">Old Turf + Classics · 懷舊與經典</div>
+                <div class="snapshot-val">
+                  NTU &amp; Gongguan eats/walks + National Palace Museum (100% indoor)
+                  <span class="zh">台大公館懷舊吃逛 ＋ 國立故宮博物院（週六日皆開、全室內）</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="snapshot-row">
+              <div class="snapshot-icon" aria-hidden="true">🚇</div>
+              <div>
+                <div class="snapshot-label">Getting Around &amp; Rain · 交通與雨備</div>
+                <div class="snapshot-val">
+                  Easy MRT + Uber (US$4–12/ride) · Indoor swaps ready if it rains!
+                  <span class="zh">捷運＋Uber 隨興搭（每趟約 4–12 美元）· 下雨也備好室內備案！</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- STEP 1: FIRST QUESTION — PICK WHEN JOSH IS FREE TO MEET ALLEN -->
+      <div id="when-section" class="when-card needs-pick" role="region" aria-labelledby="when-heading">
+        <div class="when-head">
+          <div>
+            <div class="when-kicker">
+              <span>First Things First · Pick Our Time</span>
+              <span class="zh-inline">第一步 · 先選相約時間</span>
+            </div>
+            <h2 id="when-heading" class="when-title">
+              When are you free to hang out with Allen?
+              <span class="zh">先挑一個這週末你有空和 Allen 相約的時段吧</span>
+            </h2>
+          </div>
+          <div id="when-status-pill" class="when-status-pill">
+            ⏳ Pick one option · 請先選一個時段
+          </div>
+        </div>
+        <div id="when-options" class="when-grid" role="radiogroup" aria-labelledby="when-heading"></div>
+      </div>
+
+      <!-- Filter & One-Click Preset Toolbar -->
+      <div class="toolbar-card" aria-label="Filters and Quick Presets">
+        <div class="toolbar-row">
+          <div class="toolbar-label">
+            Filter All <span id="toolbar-total-count">52</span> Spots
+            <span class="zh">依分類篩選全部 <span id="toolbar-total-count-zh">52</span> 個圖文口袋名單</span>
+          </div>
+          <div id="filter-chips" class="chip-group">
+            <button type="button" class="chip active" data-filter="all">
+              All Options (<span id="filter-all-count">52</span>)
+              <span class="zh">全部顯示</span>
+            </button>
+            <button type="button" class="chip" data-filter="indoor">
+              ☔ Rain-Proof Only
+              <span class="zh">只看全室內雨備</span>
+            </button>
+            <button type="button" class="chip" data-filter="snack">
+              🥟 Street Snacks &amp; Sweets
+              <span class="zh">台灣小吃＆甜點</span>
+            </button>
+            <button type="button" class="chip" data-filter="restaurant">
+              🍲 Sit-Down Restaurants
+              <span class="zh">餐廳＆老店內用</span>
+            </button>
+            <button type="button" class="chip" data-filter="sight">
+              🏛️ Sights &amp; Strolls
+              <span class="zh">景點、散步與晚間</span>
+            </button>
+            <button type="button" class="chip" data-filter="selected">
+              ✓ My Picks Only
+              <span class="zh">只看已勾選</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-row" style="border-top: 1px dashed var(--border); padding-top: 12px;">
+          <div class="toolbar-label">
+            Want a quick starting idea, Josh? Tap one and tweak freely!
+            <span class="zh">想先套用一套靈感再微調嗎？點下面直接一鍵帶入！</span>
+          </div>
+          <div class="chip-group">
+            <button type="button" class="preset-btn" data-preset="ntu">
+              🎓 NTU Nostalgia + Classics
+              <span class="zh">套用：台大懷舊＋經典路線</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="sunny">
+              ☀️ Classic Sunny Hangout
+              <span class="zh">套用：經典晴天散步吃喝</span>
+            </button>
+            <button type="button" class="preset-btn preset-rain" data-preset="rainy">
+              ☔ 100% Rain-Proof Plan
+              <span class="zh">套用：全室內雨天備案</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="foodie">
+              🍜 All-Out Taiwanese Foodie
+              <span class="zh">套用：吃貨爆吃小吃版</span>
+            </button>
+            <button type="button" class="preset-btn preset-reset" id="reset-picks-btn">
+              ↺ Clear All
+              <span class="zh">清空重選</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PART I: XIMENDING SOLO NEIGHBORHOOD GUIDE
+         ================================================================ -->
+    <section id="ximen-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <span>Part I · Your Home Base Around MRT Ximen</span>
+            <span class="zh-inline">第一部分 · 西門町自逛吃喝指南</span>
+          </div>
+          <h2 class="section-title">
+            Exploring &amp; Eating in Ximending on Your Own
+            <span class="zh">你自己住在西門町時，步行就能吃與逛的精選名單</span>
+          </h2>
+          <div class="section-desc">
+            <p class="bi-sent">
+              <span class="en">You picked an awesome neighborhood, Josh—everything below is 1 to 7 minutes on foot from your hotel, with verified Saturday hours and typical weekend wait times.</span>
+              <span class="zh">Josh 你選的住宿地點超讚——以下全都是飯店走 1 到 7 分鐘就到的口袋名單，並且標好了週六營業時間與週末平均排隊時間。</span>
+            </p>
+            <p class="bi-sent">
+              <span class="en">Check any spots you'd like to explore solo and I'll send you saved Google Maps pins plus exact ordering tips!</span>
+              <span class="zh">勾選任何你有興趣自己去探險的店家或景點，我再把存好的 Google 地圖清單與必點菜色傳給你！</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="ximen-container"></div>
+    </section>
+
+    <!-- ================================================================
+         PART II: BACK TO YOUR OLD NEIGHBORHOOD — NTU & GONGGUAN
+         ================================================================ -->
+    <section id="ntu-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <span>Part II · Back to Your Old Stomping Grounds</span>
+            <span class="zh-inline">第二部分 · 台大＆公館懷舊吃與逛</span>
+          </div>
+          <h2 class="section-title">
+            Eating &amp; Strolling Around NTU and Gongguan
+            <span class="zh">你以前住過的台大附近：老味道美食與散步去處</span>
+          </h2>
+          <div class="section-desc">
+            <p class="bi-sent">
+              <span class="en">Knowing you lived near NTU back in the day, I put together a mix of timeless campus eats, indie bookstore alleys, and cool riverside spots around Gongguan—just 10 minutes straight from Ximen on the Green Line!</span>
+              <span class="zh">想到你年輕時曾經住在台大附近，特別整理了台大公館一帶的老味道美食、校園散步、溫羅汀獨立書店咖啡和寶藏巖——從西門搭綠線直達只要 10 分鐘！</span>
+            </p>
+            <p class="bi-sent">
+              <span class="en">Check anything you'd love to revisit together (or wander on your own)—works great on Saturday OR a chill Sunday morning!</span>
+              <span class="zh">想一起回去懷舊覓食、或者你自己有空想去晃晃的都可以勾起來——不管週六或悠閒的週日上午去都很適合！</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="ntu-container"></div>
+    </section>
+
+    <!-- ================================================================
+         PART III: 12 ICONIC TAIWANESE STREET SNACKS (XIMENDING & ROUTE)
+         ================================================================ -->
+    <section id="snacks-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <span>Part III · Taiwanese Street-Snack Bucket List (12 Must-Try Classics)</span>
+            <span class="zh-inline">第三部分 · 台灣特色必吃小吃清單（西門町周邊＋沿途 12 樣！）</span>
+          </div>
+          <h2 class="section-title">
+            12 Iconic Taiwanese Snacks Around Ximending &amp; Along Our Route
+            <span class="zh">從鹹酥雞、黑糖珍奶到胡椒餅與刈包：勾選你想打卡的台灣小吃！</span>
+          </h2>
+          <div class="section-desc">
+            <p class="bi-sent">
+              <span class="en">Half the magic of Taipei is grazing on iconic Taiwanese street snacks—from crispy popcorn chicken and brown-sugar boba right outside your hotel in Ximending to charcoal pepper buns and Michelin gua bao along our Saturday route.</span>
+              <span class="zh">來台北玩有一半的靈魂都在街頭小吃——從你西門飯店走幾步就買得到的鹹酥雞、黑糖珍奶、大雞排，到我們週六沿途必吃的炭烤胡椒餅、蔥抓餅、刈包與蚵仔煎，通通幫你收進來！</span>
+            </p>
+            <p class="bi-sent">
+              <span class="en">Check every single snack you want to hunt down (either solo in Ximen or with me on Saturday)—every card notes Saturday opening hours and average wait time!</span>
+              <span class="zh">想吃哪幾樣通通勾起來（不論你想自己在西門買，或週六我帶你一起吃），每張卡都有實拍照片、週六營業時間與平均排隊時間！</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="snacks-container"></div>
+    </section>
+
+    <!-- ================================================================
+         PART IV: IDEAS FOR HANGING OUT TOGETHER AROUND TAIPEI
+         ================================================================ -->
+    <section id="guided-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <span>Part IV · Ideas for Hanging Out Together</span>
+            <span class="zh-inline">第四部分 · 我們一起吃喝晃晃的台北行程候選</span>
+          </div>
+          <h2 class="section-title">
+            Taipei Hangout Ideas by Time of Day
+            <span class="zh">依時段整理好的台北口袋名單：看想怎麼搭都行</span>
+          </h2>
+          <div class="section-desc">
+            <p class="bi-sent">
+              <span class="en">I grouped these by time of day so whatever meetup window you picked at the top (Sat morning to night, Sat noon, Sat noon to night, or Sun morning), we can string together an easy, backtrack-free route.</span>
+              <span class="zh">我依照早、午、晚時段幫你分好組——不管你在最上面選週六整天、週六中午、週六中午到晚上，還是週日上午，都可以順路輕鬆串起來！</span>
+            </p>
+            <p class="bi-sent">
+              <span class="en">Just check whatever catches your eye (or combine them with the NTU/Gongguan spots above!) and I'll handle reservations so we spend less time waiting in line.</span>
+              <span class="zh">看到喜歡的隨興勾起來就好（也很歡迎跟上面的台大公館一起混搭！），有需要訂位的餐廳我來幫我們提前處理。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="guided-container"></div>
+    </section>
+
+    <!-- ================================================================
+         PART V: MRT vs UBER & RAINY-DAY PLAYBOOK
+         ================================================================ -->
+    <section id="playbook-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <span>Part V · Getting Around &amp; Rain Backup</span>
+            <span class="zh-inline">第五部分 · 台北交通與雨天備案</span>
+          </div>
+          <h2 class="section-title">
+            MRT vs. Uber Cheat Sheet &amp; Rainy-Day Plan B
+            <span class="zh">捷運與 Uber 搭配攻略，以及下雨天無縫替換指南</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="playbook-grid">
+        <!-- MRT Card -->
+        <article class="info-panel">
+          <h3>
+            <span aria-hidden="true">🚇</span>
+            <span>
+              Taking the Taipei MRT (Subway)
+              <span class="zh">搭台北捷運（乾淨、快速、全英文指標）</span>
+            </span>
+          </h3>
+          <p class="bi-sent">
+            <span class="en">Taipei's MRT is spotless, super safe, fully signposted in English, and costs just NT$20–35 (US$0.65–1.10) per ride.</span>
+            <span class="zh">台北捷運極度乾淨安全、指標全英文友善，單程票價只要 NT$20–35（約 0.65–1.10 美元）。</span>
+          </p>
+          <p class="bi-sent">
+            <span class="en">Ximen sits directly on BOTH the Blue Line and Green Line—giving you direct one-seat rides to Gongguan (NTU in just 5 stops!), Chiang Kai-shek Memorial, Huashan/Songyan, Longshan Temple, and Raohe Night Market!</span>
+            <span class="zh">西門站同時擁有板南藍線與松山新店綠線——搭綠線 5 站直達台大公館，去中正紀念堂、華山／松菸、龍山寺與饒河夜市也都免轉車！</span>
+          </p>
+          <p class="bi-sent">
+            <span class="en">Friendly local rule: no eating, drinking (not even water), or chewing gum past the yellow station gate line.</span>
+            <span class="zh">在地小提醒：進入捷運站黃線閘門後禁止飲食（包含喝白開水）與嚼口香糖喔。</span>
+          </p>
+        </article>
+
+        <!-- Uber Card -->
+        <article class="info-panel">
+          <h3>
+            <span aria-hidden="true">🚗</span>
+            <span>
+              Using Uber in Taipei
+              <span class="zh">在台北叫 Uber（直接用美國原本的 App！）</span>
+            </span>
+          </h3>
+          <p class="bi-sent">
+            <span class="en">Your regular U.S. Uber app works automatically in Taipei with zero setup and zero tipping required.</span>
+            <span class="zh">你在美國原本的 Uber App 到台北完全無縫通用，不用另外設定，而且台灣搭車不需要給小費。</span>
+          </p>
+          <p class="bi-sent">
+            <span class="en">Most rides across downtown cost only NT$130–350 (US$4–11), making Uber a no-brainer for reaching the National Palace Museum fast or staying dry if it rains.</span>
+            <span class="zh">台北市區大多車程只要 NT$130–350（約 4–11 美元），早上去故宮省轉車或遇到下雨天門到門接送超級划算。</span>
+          </p>
+          <p class="bi-sent">
+            <span class="en">When we're hanging out I'll handle all navigation, EasyCard top-ups, and Uber rides—just kick back and enjoy Taipei!</span>
+            <span class="zh">我們碰面時所有導航、悠遊卡跟叫車都交給我，Josh 你只要輕鬆晃、大口吃就好！</span>
+          </p>
+        </article>
+      </div>
+
+      <!-- Rainy-Day Swap Matrix -->
+      <article class="info-panel rain-panel" style="margin-top: 18px;">
+        <h3>
+          <span aria-hidden="true">☔</span>
+          <span>
+            Weekend Rainy-Day Plan B Matrix (Zero Stress If It Rains!)
+            <span class="zh">週末雨天備案對照表（萬一下雨也能無縫切換、一樣好玩！）</span>
+          </span>
+        </h3>
+        <p class="bi-sent">
+          <span class="en">Taipei weather loves surprise showers—here is how we easily pivot any block into a cozy, dry hangout without missing a beat.</span>
+          <span class="zh">台北天氣偶爾會突然飄雨——下面這張表讓每個時段都能直接換成乾爽舒適的室內聚會，完全不掃興。</span>
+        </p>
+
+        <div style="overflow-x:auto;">
+          <table class="swap-table">
+            <thead>
+              <tr>
+                <th>
+                  Saturday Block
+                  <span class="zh">週六時段</span>
+                </th>
+                <th>
+                  ☀️ Sunny Plan
+                  <span class="zh">晴天原本規劃</span>
+                </th>
+                <th>
+                  ☔ Rainy-Day Plan B (Dry &amp; Cozy)
+                  <span class="zh">雨天無縫替換備案</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Saturday Block · 週六時段">
+                  <strong>Sat Morning</strong>
+                  <span class="zh">週六上午（09:00–12:00）</span>
+                </td>
+                <td data-label="☀️ Sunny Plan · 晴天原本規劃">
+                  National Palace Museum + Zhishan Garden stroll.
+                  <span class="zh">國立故宮博物院 ＋ 戶外至善園散步。</span>
+                </td>
+                <td data-label="☔ Rainy-Day Plan B · 雨天無縫替換備案">
+                  <strong>Already 100% Indoor!</strong> Skip outdoor garden; enjoy extra galleries &amp; museum design shop.
+                  <span class="zh"><strong>故宮本來就是 100% 室內！</strong>略過戶外庭園，多逛特展與故宮文創禮品店。</span>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Saturday Block · 週六時段">
+                  <strong>Sat Lunch</strong>
+                  <span class="zh">週六午餐（12:15–13:45）</span>
+                </td>
+                <td data-label="☀️ Sunny Plan · 晴天原本規劃">
+                  Cisheng Temple open-air food courtyard or Yongkang area.
+                  <span class="zh">大稻埕慈聖宮廟口露天小吃或永康街區。</span>
+                </td>
+                <td data-label="☔ Rainy-Day Plan B · 雨天無縫替換備案">
+                  <strong>Silks Palace</strong> (2-min covered walk from museum!) or door-to-door Uber to <strong>Din Tai Fung</strong> / indoor <strong>Yongle Market</strong>.
+                  <span class="zh"><strong>故宮晶華</strong>（走遮雨通道 2 分鐘直達！）或搭 Uber 門到門直奔<strong>鼎泰豐</strong>／室內<strong>永樂市場</strong>。</span>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Saturday Block · 週六時段">
+                  <strong>Sat Afternoon</strong>
+                  <span class="zh">週六下午（14:00–17:30）</span>
+                </td>
+                <td data-label="☀️ Sunny Plan · 晴天原本規劃">
+                  Dihua Old Street / CKS Memorial Plaza / Yongkang stroll.
+                  <span class="zh">迪化街散策／中正紀念堂廣場／永康街散步。</span>
+                </td>
+                <td data-label="☔ Rainy-Day Plan B · 雨天無縫替換備案">
+                  <strong>Wenluoting Indie Bookstores &amp; Cafés (near NTU)</strong>, <strong>Songshan Cultural Park + Eslite Spectrum</strong>, OR <strong>Taipei 101 + Covered Xinyi Skywalks</strong>. Dihua Street also has covered arcades (qi lou)!
+                  <span class="zh"><strong>台大溫羅汀獨立書店＋老宅咖啡</strong>、<strong>松菸文創＋誠品生活</strong>，或<strong>台北 101＋信義區遮雨空橋</strong>。迪化街本身也有連貫騎樓可避雨！</span>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Saturday Block · 週六時段">
+                  <strong>Sat Dinner &amp; Night</strong>
+                  <span class="zh">週六晚餐與夜間（18:00+）</span>
+                </td>
+                <td data-label="☀️ Sunny Plan · 晴天原本規劃">
+                  Ningxia or Raohe Night Market + Dadaocheng Wharf drinks.
+                  <span class="zh">寧夏夜市或饒河夜市 ＋ 大稻埕碼頭河畔小酌。</span>
+                </td>
+                <td data-label="☔ Rainy-Day Plan B · 雨天無縫替換備案">
+                  <strong>Taiwanese Re-Chao Stir-Fry Tavern</strong> or <strong>Shin Yeh Taiwanese Cuisine</strong>, followed by <strong>Craft Beer / Speakeasy</strong> or <strong>Foot Massage</strong> near Ximen!
+                  <span class="zh"><strong>台式熱炒配 18 天生啤</strong>或<strong>欣葉台菜</strong>，續攤改去<strong>室內精釀啤酒吧／調酒吧</strong>或回西門做<strong>台式腳底按摩</strong>！</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         PART VI: JOSH'S PREFERENCES & SEND REPLY TO ALLEN
+         ================================================================ -->
+    <section id="reply-section" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <span>Part VI · Wrap Up &amp; Reply to Allen</span>
+            <span class="zh-inline">第六部分 · 確認偏好並傳給 Allen</span>
+          </div>
+          <h2 class="section-title">
+            Send Your Picks Back to Allen!
+            <span class="zh">選好習慣跟備註，直接把清單傳給 Allen 吧！</span>
+          </h2>
+          <div class="section-desc">
+            <p class="bi-sent">
+              <span class="en">No annoying form fields—just tap a few quick prefs below and hit Email (allenyou1217@gmail.com) or copy it straight into WhatsApp for me.</span>
+              <span class="zh">不用填繁瑣欄位——下面輕點幾個習慣按鈕，再按寄 Email（allenyou1217@gmail.com）或複製貼到 WhatsApp 傳給我就好！</span>
+            </p>
+            <p class="bi-sent">
+              <span class="en">Your message automatically includes a quick link so I can open this page and see your time slot, spots, and stars right away.</span>
+              <span class="zh">訊息裡會自動附上一個重播連結，我點開就能立刻在網頁上看到你選的相約時間、想去的點和必去星號！</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reply-card">
+        <!-- Quick Hangout Summary Strip -->
+        <div class="locked-trip-strip" aria-label="Hangout Summary">
+          <div class="locked-pill">
+            👋 Hangout: Josh &amp; Allen
+            <span class="zh">老友相聚：Josh ＆ Allen</span>
+          </div>
+          <div id="locked-time-pill" class="locked-pill">
+            🗓️ Time: Pick at top
+            <span class="zh">相約時段：請先在最上方選擇</span>
+          </div>
+          <div class="locked-pill">
+            🏨 Hotel Area: MRT Ximen
+            <span class="zh">住處：捷運西門站附近</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <div class="field-label" id="lbl-pace">
+              Preferred Hangout Pace
+              <span class="zh">喜歡的相聚節奏與步行強度</span>
+            </div>
+            <div id="pace-options" class="option-pills" role="group" aria-labelledby="lbl-pace"></div>
+          </div>
+
+          <div class="field full">
+            <div class="field-label" id="lbl-transport">
+              Preferred Way to Get Around Taipei
+              <span class="zh">偏好的台北交通方式</span>
+            </div>
+            <div id="transport-options" class="option-pills" role="group" aria-labelledby="lbl-transport"></div>
+          </div>
+
+          <div class="field full">
+            <div class="field-label" id="lbl-dietary">
+              Food Style, Spice &amp; Dietary Notes (Select all that apply)
+              <span class="zh">飲食習慣、辣度與忌口（可複選）</span>
+            </div>
+            <div id="dietary-options" class="option-pills" role="group" aria-labelledby="lbl-dietary"></div>
+          </div>
+
+          <div class="field full">
+            <div class="field-label" id="lbl-rain">
+              If It Rains...
+              <span class="zh">如果剛好遇上台北下雨，你比較傾向……</span>
+            </div>
+            <div id="rain-options" class="option-pills" role="group" aria-labelledby="lbl-rain"></div>
+          </div>
+
+          <div class="field full">
+            <label for="pref-notes">
+              Anything Else You're Craving, Want to Revisit, or Want to Tell Allen?
+              <span class="zh">Josh 還有什麼特別想吃、想回味、或想跟 Allen 說的嗎？（選填）</span>
+            </label>
+            <textarea id="pref-notes" placeholder="e.g. Let's definitely swing by NTU campus for coffee, or let's meet around 12:00 at Ximen Exit 6..."></textarea>
+          </div>
+        </div>
+
+        <!-- Live Formatted Reply Preview -->
+        <div class="summary-box">
+          <div class="summary-box-head">
+            <h4>
+              Live Reply Preview (To Allen · allenyou1217@gmail.com)
+              <span class="zh-inline">即時回覆內容預覽</span>
+            </h4>
+            <span id="preview-count-badge" class="badge badge-cat">0 items selected</span>
+          </div>
+          <pre id="reply-preview" class="summary-pre"></pre>
+        </div>
+
+        <!-- Two Clean Send Actions: Email & WhatsApp Only -->
+        <div class="send-actions">
+          <button type="button" id="send-email-btn" class="btn btn-primary">
+            <span aria-hidden="true">✉️</span>
+            <span>
+              Send Reply via Email
+              <span class="zh">寄 Email 給 Allen（allenyou1217@gmail.com）</span>
+            </span>
+          </button>
+
+          <button type="button" id="copy-reply-btn" class="btn btn-vermilion">
+            <span aria-hidden="true">💬</span>
+            <span>
+              Copy Reply for WhatsApp
+              <span class="zh">複製完整內容，貼到 WhatsApp 傳給 Allen</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p style="margin:0;">
+        Can't wait to catch up in Taipei, Josh! — Allen
+        <span class="zh">超期待這週末在台北見面敘舊、大吃一波，Josh！—— Allen</span>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Summary Dock -->
+  <div class="floating-dock" role="region" aria-label="Selected Picks Summary">
+    <div class="dock-info">
+      <div id="dock-count" class="dock-count">1</div>
+      <div class="dock-text">
+        <strong id="dock-label">1 spot picked</strong>
+        <span id="dock-sub" class="zh">已勾選 1 個地方（點右側傳給 Allen）</span>
+      </div>
+    </div>
+    <button type="button" id="jump-reply-btn" class="dock-btn">
+      Review &amp; Send to Allen →
+      <span class="zh">檢視並傳給 Allen</span>
+    </button>
+  </div>
+
+  <!-- Allen Quick-View Modal (for Replay Links) -->
+  <div id="host-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="host-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="host-modal-title" style="margin:0; font-family:var(--font-serif); font-size:21px;">
+            Josh's Taipei Hangout Picks
+            <span class="zh">Josh 勾選的台北週末清單總覽</span>
+          </h3>
+        </div>
+        <button type="button" id="close-host-modal-btn" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="host-modal-body" class="modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
